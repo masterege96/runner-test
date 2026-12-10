@@ -1,13 +1,15 @@
-'use strict';
+import { describe, it, expect } from 'vitest';
+import { createRequire } from 'node:module';
 
-const test = require('node:test');
-const assert = require('node:assert');
+const require = createRequire(import.meta.url);
 const { greet } = require('../src/greet.js');
 
-test('greets by name', () => {
-  assert.strictEqual(greet('Ada'), 'Hello, Ada!');
-});
+describe('greet', () => {
+  it('greets by name', () => {
+    expect(greet('Ada')).toBe('Hello, Ada!');
+  });
 
-test('defaults to world', () => {
-  assert.strictEqual(greet(), 'Hello, world!');
+  it('defaults to world', () => {
+    expect(greet()).toBe('Hello, world!');
+  });
 });
